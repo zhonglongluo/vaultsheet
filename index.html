@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VaultSheet — 100% Offline Bank Statement PDF to Excel, QuickBooks &amp; Xero Converter</title>
+  <meta name="description" content="Convert Chase, Bank of America, Wells Fargo, HSBC, Mercury, and 500+ bank PDF statements to Excel, QuickBooks, and Xero 100% locally in your browser. Zero uploads, automatic running-balance reconciliation." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VaultSheet",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser (100% Local)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "100% browser-local Bank Statement PDF to Excel, QuickBooks, and Xero converter with automatic running balance reconciliation and duplicate charge detection."
+  }
+  </script>
+  <script type="module" crossorigin src="./assets/main-SEWJUhVh.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/billing-DtBaRU-s.js">
+  <link rel="stylesheet" crossorigin href="./assets/billing-iw18yI9N.css">
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="./">
+        <span class="brand-mark">V</span>
+        <span>VaultSheet</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#banks">Supported Banks</a>
+        <a href="#features">Why Local?</a>
+        <a href="#pricing">Pricing</a>
+        <a href="./privacy.html">Privacy</a>
+        <span class="pill" id="proStatusBadge">FREE · 2 pages / file</span>
+        <button class="btn btn-sm hidden" id="resetProBtn" type="button">Reset Pro</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill pill-emerald">🔒 100% Runs Inside Your Browser · Your Bank PDFs NEVER Touch Any Server</div>
+      <h1 id="heroTitle">Convert Bank Statement PDFs to <span>Excel, QuickBooks &amp; Xero</span> — Offline</h1>
+      <p id="heroSub">
+        Built for bookkeepers, accountants, and business owners who refuse to upload confidential bank statements to random cloud servers. Instant table extraction + automatic row-by-row balance math reconciliation.
+      </p>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="pdfInput" accept="application/pdf" multiple style="display:none;" />
+        <div style="font-size:34px;">📄 → 📊</div>
+        <h2 id="dropTitle">Drop Bank Statement PDF(s) Here — 100% Local &amp; Private</h2>
+        <p>Click to browse or drag single/multi-month PDFs · Digital statements parsed in milliseconds · Disconnect Wi-Fi and it still works</p>
+
+        <div class="sample-bar">
+          <span style="font-size:12px;color:var(--muted);">No PDF handy? Try a real sample:</span>
+          <button class="btn btn-sm" type="button" data-sample="chase-business-jan-2026.pdf">Chase (2-Page USD)</button>
+          <button class="btn btn-sm" type="button" data-sample="hsbc-uk-business-feb-2026.pdf">HSBC UK (Split GBP)</button>
+          <button class="btn btn-sm" type="button" data-sample="mercury-startup-mar-2026.pdf">Mercury (Duplicate Audit)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE CONVERTER WORKBENCH -->
+    <section class="workbench hidden" id="workbench">
+      <div class="reconcile-banner" id="reconcileBanner"></div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="paywall-bar hidden" id="paywallBar"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button class="btn btn-primary btn-sm" id="exportXlsxBtn" type="button">⬇ Download Excel (.xlsx)</button>
+          <button class="btn btn-sm" id="exportQbo3Btn" type="button">QuickBooks 3-Col CSV</button>
+          <button class="btn btn-sm" id="exportQbo4Btn" type="button">QuickBooks 4-Col CSV</button>
+          <button class="btn btn-sm" id="exportXeroBtn" type="button">Xero CSV</button>
+          <button class="btn btn-sm" id="flipSignsBtn" type="button">⇅ Flip +/- Signs</button>
+        </div>
+        <div class="toolbar-group">
+          <input class="input" id="txSearch" type="search" placeholder="Filter merchant or date..." />
+          <select class="select" id="txFilter">
+            <option value="all">All Rows</option>
+            <option value="mismatch">Mismatches Only</option>
+            <option value="duplicate">Duplicates Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description (Click to Edit)</th>
+              <th>Category</th>
+              <th class="num">Debit</th>
+              <th class="num">Credit</th>
+              <th class="num">Balance</th>
+              <th>Math Check</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2 class="section-title">Why Accountants Switch to VaultSheet</h2>
+      <p class="section-sub">Engineered for CPA confidentiality rules, clean reconciliation, and zero manual data entry during tax season.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🔒 Zero-Upload Privacy Architecture</h3>
+          <p>Powered by local browser WebAssembly/PDF.js. Your client bank statements never leave your laptop — stay compliant with AICPA, GDPR, and SOC2 confidentiality standards effortlessly.</p>
+        </div>
+        <div class="card">
+          <h3>✓ Running-Balance Math Audit</h3>
+          <p>VaultSheet verifies <code>Prev Balance + Credit − Debit = Balance</code> on every transaction row and flags missing lines or discrepancies automatically before you import into QuickBooks.</p>
+        </div>
+        <div class="card">
+          <h3>📚 12-Month Batch Merge &amp; Duplicate Flags</h3>
+          <p>Drop all 12 monthly PDFs from last year at once to output a single chronologically sorted Excel workbook with category totals and duplicate vendor charge alerts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="banks">
+      <h2 class="section-title">Works With 500+ Global Banks — Popular Formats</h2>
+      <p class="section-sub">Smart coordinate clustering adapts automatically to US, UK, Canadian, Australian, and European bank PDFs.</p>
+      <div class="bank-grid" id="bankDirectory"></div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2 class="section-title">Simple Pricing — Auto-Unlocks Right After Payment</h2>
+      <p class="section-sub">Test on your real bank statement free. Zero license keys to copy-paste — Pro activates automatically on checkout redirect.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div style="font-weight:700;color:var(--muted);">FREE PREVIEW</div>
+          <div class="price-amt">$0 <span>forever</span></div>
+          <p style="font-size:13px;color:var(--muted);">Verify accuracy on your exact bank PDF before paying.</p>
+          <ul class="check-list">
+            <li>100% local browser conversion (0 uploads)</li>
+            <li>Up to 2 pages / 15 exported rows per file</li>
+            <li>Full running-balance math check</li>
+            <li>Excel (.xlsx), QuickBooks &amp; Xero export</li>
+          </ul>
+          <a class="btn" href="#dropzone">Try Free Now ↑</a>
+        </div>
+
+        <div class="price-card featured">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:800;color:var(--emerald-bright);">TAX-SEASON PASS</span>
+            <span class="pill pill-emerald">MOST POPULAR</span>
+          </div>
+          <div class="price-amt">$49 <span>one-time</span></div>
+          <p style="font-size:13px;color:var(--muted);">Ideal for business owners, landlords &amp; annual tax filing.</p>
+          <ul class="check-list">
+            <li>Unlimited pages per PDF statement</li>
+            <li>Batch merge 12+ monthly PDFs into 1 Excel</li>
+            <li>QuickBooks 3/4-Col, Xero &amp; Multi-Sheet XLSX</li>
+            <li>Duplicate charge &amp; fee audit flags</li>
+            <li>Instant auto-unlock on redirect (zero keys)</li>
+          </ul>
+          <!-- REPLACE href WITH YOUR STRIPE PAYMENT LINK / CREEM / LEMON SQUEEZY CHECKOUT URL -->
+          <a class="btn btn-primary" href="mailto:support@vaultsheet.app?subject=VaultSheet%20Tax-Season%20Pass%20($49)">Get Tax-Season Pass — $49</a>
+        </div>
+
+        <div class="price-card">
+          <div style="font-weight:700;color:var(--muted);">PRO BOOKKEEPER</div>
+          <div class="price-amt">$29 <span>/ month</span></div>
+          <p style="font-size:13px;color:var(--muted);">For independent bookkeepers &amp; CPA firms closing monthly books.</p>
+          <ul class="check-list">
+            <li>Everything in Tax-Season Pass</li>
+            <li>Unlimited client statements every month</li>
+            <li>Priority parser support for niche banks</li>
+            <li>14-day no-questions-asked refund guarantee</li>
+          </ul>
+          <!-- REPLACE href WITH YOUR MONTHLY CHECKOUT URL -->
+          <a class="btn" href="mailto:support@vaultsheet.app?subject=VaultSheet%20Pro%20Monthly%20($29/mo)">Start Pro Monthly — $29/mo</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 VaultSheet · 100% Local Bank Statement Converter</div>
+      <div class="nav-links" style="gap:18px;">
+        <a href="./privacy.html">Zero-Upload Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; 14-Day Refund</a>
+        <a href="mailto:support@vaultsheet.app">support@vaultsheet.app</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</body>
+</html>
