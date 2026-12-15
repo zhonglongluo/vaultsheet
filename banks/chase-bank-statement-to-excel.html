@@ -33,9 +33,9 @@
     "description": "100% browser-local Bank Statement PDF to Excel, QuickBooks, and Xero converter with automatic running balance reconciliation and duplicate charge detection."
   }
   </script>
-  <script type="module" crossorigin src="../assets/main-d7vhslWM.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/billing-DNRy3p4z.js">
-  <link rel="stylesheet" crossorigin href="../assets/billing-D5W8MZHw.css">
+  <script type="module" crossorigin src="../assets/main-DV55ZS0O.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/billing-D_NfQ3dc.js">
+  <link rel="stylesheet" crossorigin href="../assets/billing-BS7F_IPK.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to convert Chase PDF bank statements with VaultSheet?","acceptedAnswer":{"@type":"Answer","text":"Yes. VaultSheet runs 100% locally inside your web browser using PDF.js. Your Chase PDF never leaves your computer and is never uploaded to any cloud server."}},{"@type":"Question","name":"Can I import the converted Chase file into QuickBooks or Xero?","acceptedAnswer":{"@type":"Answer","text":"Yes. VaultSheet exports official QuickBooks Online 3-column and 4-column CSV, Xero Bank Statement CSV, and multi-sheet Excel (.xlsx) with running-balance math verification."}}]}</script></head>
 <body>
   <div class="container">
@@ -72,6 +72,10 @@
           <button class="btn btn-sm" type="button" data-sample="mercury-startup-mar-2026.pdf">Mercury (Duplicate Audit)</button>
         </div>
       </div>
+
+      <p class="pdf-type-note">
+        <strong>Text-based PDFs only</strong> (digital statements from online banking where you can highlight &amp; copy text). Scanned paper statements, faxes, and phone photos are not supported — always test your PDF free first.
+      </p>
     </section>
 
     <!-- LIVE CONVERTER WORKBENCH -->
@@ -226,5 +230,20 @@
   </div>
 
   <div class="toast" id="toast"></div>
+  <div class="modal-backdrop hidden" id="zeroRowsModal" role="dialog" aria-modal="true" aria-labelledby="zeroRowsTitle">
+    <div class="modal-card">
+      <h3 id="zeroRowsTitle">⚠️ No Transactions Detected (0 Rows)</h3>
+      <p id="zeroRowsLead">
+        VaultSheet only supports <strong>text-based digital PDFs</strong> (the kind downloaded from online banking where you can highlight and copy text). <strong>Scanned paper statements, faxes, and phone photos are not supported.</strong>
+      </p>
+      <p style="font-size:12.5px;color:var(--muted);">
+        Quick check: open your PDF and try dragging your mouse over a transaction line. If you can't highlight the text, it's an image/scan. If you <em>can</em> highlight the text, your bank may use a custom layout — email a redacted 1-page sample to <a href="mailto:maverick0211@163.com" style="color:var(--emerald-bright);">maverick0211@163.com</a> and we'll add support.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-sm" type="button" id="zeroRowsTrySampleBtn">Try Built-In Chase Sample</button>
+        <button class="btn btn-primary btn-sm" type="button" id="zeroRowsCloseBtn">Got It</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
