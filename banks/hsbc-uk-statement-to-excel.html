@@ -33,9 +33,9 @@
     "description": "100% browser-local Bank Statement PDF to Excel, QuickBooks, and Xero converter with automatic running balance reconciliation and duplicate charge detection."
   }
   </script>
-  <script type="module" crossorigin src="../assets/main-B93ZMoqZ.js"></script>
-  <link rel="modulepreload" crossorigin href="../assets/billing-D_NfQ3dc.js">
-  <link rel="stylesheet" crossorigin href="../assets/billing-BS7F_IPK.css">
+  <script type="module" crossorigin src="../assets/main-DTmHB1Da.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/billing-DJpm-MbW.js">
+  <link rel="stylesheet" crossorigin href="../assets/billing-CdXZR7Ec.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to convert HSBC UK PDF bank statements with VaultSheet?","acceptedAnswer":{"@type":"Answer","text":"Yes. VaultSheet runs 100% locally inside your web browser using PDF.js. Your HSBC UK PDF never leaves your computer and is never uploaded to any cloud server."}},{"@type":"Question","name":"Can I import the converted HSBC UK file into QuickBooks or Xero?","acceptedAnswer":{"@type":"Answer","text":"Yes. VaultSheet exports official QuickBooks Online 3-column and 4-column CSV, Xero Bank Statement CSV, and multi-sheet Excel (.xlsx) with running-balance math verification."}}]}</script></head>
 <body>
   <div class="container">
@@ -157,6 +157,49 @@
       </ul>
     </section>
 
+    <section class="section" id="compare">
+      <h2 class="section-title">Why Pay $360/Year to Upload Client PDFs?</h2>
+      <p class="section-sub">Compare VaultSheet's one-time offline browser engine against typical cloud bank-statement converters.</p>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="vs-col">VaultSheet (Offline Browser)</th>
+              <th>Typical Cloud PDF Converters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Where your bank PDF is processed</td>
+              <td class="vs-col">✓ 100% locally in your browser (works with Wi-Fi off)</td>
+              <td style="color:var(--muted);">Uploaded to third-party cloud servers / LLM APIs</td>
+            </tr>
+            <tr>
+              <td>Row-by-row running-balance audit</td>
+              <td class="vs-col">✓ Automatic math check on every row before export</td>
+              <td style="color:var(--muted);">Manual checking in Excel after import</td>
+            </tr>
+            <tr>
+              <td>Multi-month tax prep (12 PDFs)</td>
+              <td class="vs-col">✓ Batch merge into 1 sorted Excel + duplicate alerts</td>
+              <td style="color:var(--muted);">Monthly page-credit quotas that expire</td>
+            </tr>
+            <tr>
+              <td>Pricing for tax season</td>
+              <td class="vs-col">✓ $49 one-time Tax-Season Pass (no subscription)</td>
+              <td style="color:var(--muted);">$30–$49 / month recurring ($360–$588/yr)</td>
+            </tr>
+            <tr>
+              <td>Account / password required</td>
+              <td class="vs-col">✓ Zero signup · instant browser unlock</td>
+              <td style="color:var(--muted);">Account registration + email verification required</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="section" id="pricing">
       <h2 class="section-title">Simple Pricing — Auto-Unlocks Right After Payment</h2>
       <p class="section-sub">Test on your real bank statement free. Zero license keys to copy-paste — Pro activates automatically on checkout redirect.</p>
@@ -212,6 +255,29 @@
         All paid plans include a <strong>14-day no-questions-asked refund guarantee</strong> — email <a href="mailto:maverick0211@163.com" style="color:var(--emerald-bright);">maverick0211@163.com</a> with your receipt.
         <a href="../terms.html" style="color:var(--emerald-bright);">Read full terms &amp; refund policy →</a>
       </p>
+    </section>
+
+    <section class="section" id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Straight answers before you spend a dollar.</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How can I verify that VaultSheet never uploads my bank PDF?</summary>
+          <p>Load this page, then disconnect your Wi-Fi or turn on Airplane Mode and drop a bank PDF (or open Chrome DevTools → Network tab). Extraction and Excel/CSV generation run 100% inside local browser memory using PDF.js — zero bytes of your statement ever leave your device.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does VaultSheet work on scanned paper statements or phone photos?</summary>
+          <p>No. VaultSheet is built strictly for <strong>text-based digital PDFs</strong> downloaded from online banking (the kind where you can highlight and copy text with your mouse). Scanned images, faxes, and phone photos lack an embedded text layer and are not supported — always test your PDF in the free 2-page preview before upgrading.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if my bank has an unusual layout that doesn't parse cleanly?</summary>
+          <p>First, test your real statement free (up to 2 pages / 15 rows). If you upgrade and hit a quirky bank layout, email a redacted 1-page sample to <a href="mailto:maverick0211@163.com" style="color:var(--emerald-bright);">maverick0211@163.com</a> and we'll tune the parser — or request a full, no-questions-asked refund within 14 days.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does Pro unlock work with no login or license key?</summary>
+          <p>Right after checkout on Creem (our Merchant of Record), you are redirected back to VaultSheet, which verifies your checkout session and activates Pro automatically in your browser. Keep your Creem receipt email if you ever switch browsers or devices.</p>
+        </details>
+      </div>
     </section>
 
     <footer style="flex-direction:column;gap:14px;">
