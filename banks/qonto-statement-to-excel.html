@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convert Qonto Bank Statement PDF to Excel &amp; CSV — 100% Offline | VaultSheet</title>
+  <meta name="description" content="Convert Qonto (Europe · EUR) PDF bank statements to Excel &amp; CSV locally inside your browser. Zero uploads, automatic running-balance reconciliation." />
+  <meta name="google-site-verification" content="vJJW95AW4B5sEH3bwiVfnB8-ywtLeTIdd-5NBtjq_MQ" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://getvaultsheet.com/banks/qonto-statement-to-excel.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VaultSheet" />
+  <meta property="og:url" content="https://getvaultsheet.com/banks/qonto-statement-to-excel.html" />
+  <meta property="og:title" content="Convert Qonto Bank Statement PDF to Excel &amp; CSV — 100% Offline | VaultSheet" />
+  <meta property="og:description" content="Convert Qonto (Europe · EUR) PDF bank statements to Excel &amp; CSV locally inside your browser. Zero uploads, automatic running-balance reconciliation." />
+  <meta property="og:image" content="https://getvaultsheet.com/og-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Convert Qonto Bank Statement PDF to Excel &amp; CSV — 100% Offline | VaultSheet" />
+  <meta name="twitter:description" content="Convert Qonto (Europe · EUR) PDF bank statements to Excel &amp; CSV locally inside your browser. Zero uploads, automatic running-balance reconciliation." />
+  <meta name="twitter:image" content="https://getvaultsheet.com/og-1200x630.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VaultSheet",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser (100% Local)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "100% browser-local Bank Statement PDF to Excel, QuickBooks, and Xero converter with automatic running balance reconciliation and duplicate charge detection."
+  }
+  </script>
+  <script type="module" crossorigin src="../assets/main-DRYAK23t.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/billing-DJpm-MbW.js">
+  <link rel="stylesheet" crossorigin href="../assets/billing-CdXZR7Ec.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to convert Qonto PDF bank statements with VaultSheet?","acceptedAnswer":{"@type":"Answer","text":"Yes. VaultSheet runs 100% locally inside your web browser using PDF.js. Your Qonto PDF never leaves your computer and is never uploaded to any cloud server."}},{"@type":"Question","name":"Can I import the converted Qonto file into QuickBooks or Xero?","acceptedAnswer":{"@type":"Answer","text":"Yes. VaultSheet exports official QuickBooks Online 3-column and 4-column CSV, Xero Bank Statement CSV, and multi-sheet Excel (.xlsx) with running-balance math verification for Qonto (EUR)."}},{"@type":"Question","name":"How does VaultSheet verify Qonto statement accuracy?","acceptedAnswer":{"@type":"Answer","text":"VaultSheet automatically audits every row using Opening Balance + Credits - Debits = Running Balance and highlights any discrepancy or duplicate charge before export."}}]}</script></head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="../">
+        <span class="brand-mark">V</span>
+        <span>VaultSheet</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#banks">Supported Banks</a>
+        <a href="#features">Why Local?</a>
+        <a href="#pricing">Pricing</a>
+        <a href="../privacy.html">Privacy</a>
+        <span class="pill" id="proStatusBadge">FREE · 2 pages / file</span>
+        <button class="btn btn-sm hidden" id="resetProBtn" type="button">Reset Pro</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill pill-emerald">🔒 100% Runs Inside Your Browser · Your Bank PDFs NEVER Touch Any Server</div>
+      <h1 id="heroTitle">Convert <span>Qonto</span> PDF Statements to Excel &amp; CSV — Offline</h1>
+      <p id="heroSub">Extracts Qonto European business account PDFs with EU decimal &amp; date parsing completely offline. Runs 100% locally in your browser — zero client files ever uploaded. <span style="display:block;font-size:12px;color:#64748b;margin-top:6px;">Independent tool — not affiliated with or endorsed by Qonto.</span></p>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="pdfInput" accept="application/pdf" multiple style="display:none;" />
+        <div style="font-size:34px;">📄 → 📊</div>
+        <h2 id="dropTitle">Drop Bank Statement PDF(s) Here — 100% Local &amp; Private</h2>
+        <p>Click to browse or drag single/multi-month PDFs · Digital statements parsed in milliseconds · Disconnect Wi-Fi and it still works</p>
+
+        <div class="sample-bar">
+          <span style="font-size:12px;color:var(--muted);">No PDF handy? Try a real sample:</span>
+          <button class="btn btn-sm" type="button" data-sample="chase-business-jan-2026.pdf">Chase (2-Page USD)</button>
+          <button class="btn btn-sm" type="button" data-sample="hsbc-uk-business-feb-2026.pdf">HSBC UK (Split GBP)</button>
+          <button class="btn btn-sm" type="button" data-sample="mercury-startup-mar-2026.pdf">Mercury (Duplicate Audit)</button>
+        </div>
+      </div>
+
+      <p class="pdf-type-note">
+        <strong>Text-based PDFs only</strong> (digital statements from online banking where you can highlight &amp; copy text). Scanned paper statements, faxes, and phone photos are not supported — always test your PDF free first.
+      </p>
+    </section>
+
+    <!-- LIVE CONVERTER WORKBENCH -->
+    <section class="workbench hidden" id="workbench">
+      <div class="reconcile-banner" id="reconcileBanner"></div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="paywall-bar hidden" id="paywallBar"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button class="btn btn-primary btn-sm" id="exportXlsxBtn" type="button">⬇ Download Excel (.xlsx)</button>
+          <button class="btn btn-sm" id="exportQbo3Btn" type="button">QuickBooks 3-Col CSV</button>
+          <button class="btn btn-sm" id="exportQbo4Btn" type="button">QuickBooks 4-Col CSV</button>
+          <button class="btn btn-sm" id="exportXeroBtn" type="button">Xero CSV</button>
+          <button class="btn btn-sm" id="flipSignsBtn" type="button">⇅ Flip +/- Signs</button>
+        </div>
+        <div class="toolbar-group">
+          <input class="input" id="txSearch" type="search" placeholder="Filter merchant or date..." />
+          <select class="select" id="txFilter">
+            <option value="all">All Rows</option>
+            <option value="mismatch">Mismatches Only</option>
+            <option value="duplicate">Duplicates Only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description (Click to Edit)</th>
+              <th>Category</th>
+              <th class="num">Debit</th>
+              <th class="num">Credit</th>
+              <th class="num">Balance</th>
+              <th>Math Check</th>
+            </tr>
+          </thead>
+          <tbody id="txTableBody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--dim);line-height:1.5;">
+        <strong>Verification Notice:</strong> VaultSheet is a local file-formatting utility, not a CPA firm or tax/legal advisor. Always verify exported figures against your official bank statement before importing into accounting software or filing taxes.
+      </p>
+    </section>
+
+    <section class="section" id="features">
+      <h2 class="section-title">Why Accountants Switch to VaultSheet</h2>
+      <p class="section-sub">Engineered for privacy-first workflows, transparent balance verification, and less manual data entry during tax season.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🔒 Zero-Upload Privacy Architecture</h3>
+          <p>Powered by local browser PDF.js. Your client bank statements are processed locally on your device without server uploads — designed to minimize third-party data exposure in privacy-sensitive bookkeeping workflows.</p>
+        </div>
+        <div class="card">
+          <h3>✓ Running-Balance Math Audit</h3>
+          <p>VaultSheet verifies <code>Prev Balance + Credit − Debit = Balance</code> on every transaction row and flags missing lines or discrepancies automatically before you import into QuickBooks.</p>
+        </div>
+        <div class="card">
+          <h3>📚 12-Month Batch Merge &amp; Duplicate Flags</h3>
+          <p>Drop all 12 monthly PDFs from last year at once to output a single chronologically sorted Excel workbook with category totals and duplicate vendor charge alerts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="banks">
+      <h2 class="section-title" id="banksTitle">Other Supported Banks — Offline PDF Converters</h2>
+      <p class="section-sub" id="banksSub">Also need to convert statements from another bank? Explore related bank converters below or <a href="/" style="color:var(--emerald-bright);text-decoration:underline;">view all 80 bank formats</a>.</p>
+      <ul class="bank-grid" id="bankDirectory">
+        <li data-region="Europe" data-search="ing (eu) europe eur excel &amp; csv"><a class="bank-link" href="/banks/ing-europe-statement-to-excel.html"><strong>ING (EU) → Excel &amp; CSV</strong><span>Europe · EUR · 100% Offline</span></a></li>
+        <li data-region="Europe" data-search="n26 europe eur csv &amp; excel"><a class="bank-link" href="/banks/n26-bank-statement-to-csv.html"><strong>N26 → CSV &amp; Excel</strong><span>Europe · EUR · 100% Offline</span></a></li>
+        <li data-region="Europe" data-search="deutsche bank europe eur excel &amp; csv"><a class="bank-link" href="/banks/deutsche-bank-statement-to-excel.html"><strong>Deutsche Bank → Excel &amp; CSV</strong><span>Europe · EUR · 100% Offline</span></a></li>
+        <li data-region="US" data-search="chase us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/chase-bank-statement-to-excel.html"><strong>Chase → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="bank of america us usd quickbooks &amp; excel"><a class="bank-link" href="/banks/bank-of-america-pdf-to-quickbooks.html"><strong>Bank of America → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="wells fargo us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/wells-fargo-statement-to-excel.html"><strong>Wells Fargo → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="citibank us usd csv &amp; excel"><a class="bank-link" href="/banks/citibank-pdf-to-csv.html"><strong>Citibank → CSV &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="american express us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/american-express-statement-to-excel.html"><strong>American Express → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+      </ul>
+    </section>
+
+    <section class="section" id="compare">
+      <h2 class="section-title">Why Pay $360/Year to Upload Client PDFs?</h2>
+      <p class="section-sub">Compare VaultSheet's one-time offline browser engine against typical cloud bank-statement converters.</p>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="vs-col">VaultSheet (Offline Browser)</th>
+              <th>Typical Cloud PDF Converters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Where your bank PDF is processed</td>
+              <td class="vs-col">✓ 100% locally in your browser (works with Wi-Fi off)</td>
+              <td style="color:var(--muted);">Uploaded to third-party cloud servers / LLM APIs</td>
+            </tr>
+            <tr>
+              <td>Row-by-row running-balance audit</td>
+              <td class="vs-col">✓ Automatic math check on every row before export</td>
+              <td style="color:var(--muted);">Manual checking in Excel after import</td>
+            </tr>
+            <tr>
+              <td>Multi-month tax prep (12 PDFs)</td>
+              <td class="vs-col">✓ Batch merge into 1 sorted Excel + duplicate alerts</td>
+              <td style="color:var(--muted);">Monthly page-credit quotas that expire</td>
+            </tr>
+            <tr>
+              <td>Pricing for tax season</td>
+              <td class="vs-col">✓ $49 one-time Tax-Season Pass (no subscription)</td>
+              <td style="color:var(--muted);">$30–$49 / month recurring ($360–$588/yr)</td>
+            </tr>
+            <tr>
+              <td>Account / password required</td>
+              <td class="vs-col">✓ Zero signup · instant browser unlock</td>
+              <td style="color:var(--muted);">Account registration + email verification required</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2 class="section-title">Simple Pricing — Auto-Unlocks Right After Payment</h2>
+      <p class="section-sub">Test on your real bank statement free. Zero license keys to copy-paste — Pro activates automatically on checkout redirect.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div style="font-weight:700;color:var(--muted);">FREE PREVIEW</div>
+          <div class="price-amt">$0 <span>forever</span></div>
+          <p style="font-size:13px;color:var(--muted);">Verify accuracy on your exact bank PDF before paying.</p>
+          <ul class="check-list">
+            <li>100% local browser conversion (0 uploads)</li>
+            <li>Up to 2 pages / 15 exported rows per file</li>
+            <li>Full running-balance math check</li>
+            <li>Excel (.xlsx), QuickBooks &amp; Xero export</li>
+          </ul>
+          <a class="btn" href="#dropzone">Try Free Now ↑</a>
+        </div>
+
+        <div class="price-card featured">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-weight:800;color:var(--emerald-bright);">TAX-SEASON PASS</span>
+            <span class="pill pill-emerald">MOST POPULAR</span>
+          </div>
+          <div class="price-amt">$49 <span>one-time</span></div>
+          <p style="font-size:13px;color:var(--muted);">Ideal for business owners, landlords &amp; annual tax filing.</p>
+          <ul class="check-list">
+            <li>Unlimited pages per PDF statement</li>
+            <li>Batch merge 12+ monthly PDFs into 1 Excel</li>
+            <li>QuickBooks 3/4-Col, Xero &amp; Multi-Sheet XLSX</li>
+            <li>Duplicate charge &amp; fee audit flags</li>
+            <li>Instant auto-unlock on redirect (zero keys)</li>
+            <li>14-day no-questions-asked refund guarantee</li>
+          </ul>
+          <!-- REPLACE href WITH YOUR STRIPE PAYMENT LINK / CREEM / LEMON SQUEEZY CHECKOUT URL -->
+          <a class="btn btn-primary" href="https://www.creem.io/product/prod_11wa2wpyLVx159ZvNtTjZx" target="_blank" rel="noopener">Get Tax-Season Pass — $49</a>
+        </div>
+
+        <div class="price-card">
+          <div style="font-weight:700;color:var(--muted);">PRO BOOKKEEPER</div>
+          <div class="price-amt">$29 <span>/ month</span></div>
+          <p style="font-size:13px;color:var(--muted);">For independent bookkeepers &amp; CPA firms closing monthly books.</p>
+          <ul class="check-list">
+            <li>Everything in Tax-Season Pass</li>
+            <li>Unlimited client statements every month</li>
+            <li>Priority parser support for niche banks</li>
+            <li>14-day no-questions-asked refund guarantee</li>
+          </ul>
+          <!-- REPLACE href WITH YOUR MONTHLY CHECKOUT URL -->
+          <a class="btn" href="https://www.creem.io/product/prod_2PAs8eupsvqDKgFG0ZeZW9" target="_blank" rel="noopener">Start Pro Monthly — $29/mo</a>
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);text-align:center;margin-top:16px;line-height:1.6;">
+        Prices are in USD, plus applicable VAT or sales tax calculated at checkout by Creem (Merchant of Record).
+        All paid plans include a <strong>14-day no-questions-asked refund guarantee</strong> — email <a href="mailto:maverick0211@163.com" style="color:var(--emerald-bright);">maverick0211@163.com</a> with your receipt.
+        <a href="../terms.html" style="color:var(--emerald-bright);">Read full terms &amp; refund policy →</a>
+      </p>
+    </section>
+
+    <section class="section" id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Straight answers before you spend a dollar.</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How can I verify that VaultSheet never uploads my bank PDF?</summary>
+          <p>Load this page, then disconnect your Wi-Fi or turn on Airplane Mode and drop a bank PDF (or open Chrome DevTools → Network tab). Extraction and Excel/CSV generation run 100% inside local browser memory using PDF.js — zero bytes of your statement ever leave your device.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does VaultSheet work on scanned paper statements or phone photos?</summary>
+          <p>No. VaultSheet is built strictly for <strong>text-based digital PDFs</strong> downloaded from online banking (the kind where you can highlight and copy text with your mouse). Scanned images, faxes, and phone photos lack an embedded text layer and are not supported — always test your PDF in the free 2-page preview before upgrading.</p>
+        </details>
+        <details class="faq-item">
+          <summary>What if my bank has an unusual layout that doesn't parse cleanly?</summary>
+          <p>First, test your real statement free (up to 2 pages / 15 rows). If you upgrade and hit a quirky bank layout, email a redacted 1-page sample to <a href="mailto:maverick0211@163.com" style="color:var(--emerald-bright);">maverick0211@163.com</a> and we'll tune the parser — or request a full, no-questions-asked refund within 14 days.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How does Pro unlock work with no login or license key?</summary>
+          <p>Right after checkout on Creem (our Merchant of Record), you are redirected back to VaultSheet, which verifies your checkout session and activates Pro automatically in your browser. Keep your Creem receipt email if you ever switch browsers or devices.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer style="flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;width:100%;">
+        <div>© 2026 VaultSheet · Independent Local Bank Statement Formatting Utility</div>
+        <div class="nav-links" style="gap:18px;">
+          <a href="../privacy.html">Zero-Upload Privacy Policy</a>
+          <a href="../terms.html">Terms, Disclaimers &amp; 14-Day Refund</a>
+          <a href="mailto:maverick0211@163.com">maverick0211@163.com</a>
+        </div>
+      </div>
+      <div style="font-size:11.5px;color:var(--dim);line-height:1.6;border-top:1px solid var(--border);padding-top:12px;">
+        <strong>Disclaimer &amp; Non-Affiliation:</strong> VaultSheet is an independent document-formatting software tool provided "as is" and does not provide accounting, tax, audit, financial, or legal advice. VaultSheet is not affiliated with, endorsed by, or sponsored by JPMorgan Chase, Bank of America, Wells Fargo, Citibank, American Express, Capital One, Mercury, Wise, Revolut, HSBC, Barclays, Lloyds, Monzo, TD Bank, RBC, CommBank, ANZ, NAB, DBS, PayPal, Intuit (QuickBooks®), Xero®, or Microsoft (Excel®). All bank and software names are trademarks of their respective owners and are referenced solely to describe file-format compatibility. Users are solely responsible for reviewing all converted outputs against official bank statements prior to accounting import or tax filing.
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal-backdrop hidden" id="zeroRowsModal" role="dialog" aria-modal="true" aria-labelledby="zeroRowsTitle">
+    <div class="modal-card">
+      <h3 id="zeroRowsTitle">⚠️ No Transactions Detected (0 Rows)</h3>
+      <p id="zeroRowsLead">
+        VaultSheet only supports <strong>text-based digital PDFs</strong> (the kind downloaded from online banking where you can highlight and copy text). <strong>Scanned paper statements, faxes, and phone photos are not supported.</strong>
+      </p>
+      <p style="font-size:12.5px;color:var(--muted);">
+        Quick check: open your PDF and try dragging your mouse over a transaction line. If you can't highlight the text, it's an image/scan. If you <em>can</em> highlight the text, your bank may use a custom layout — email a redacted 1-page sample to <a href="mailto:maverick0211@163.com" style="color:var(--emerald-bright);">maverick0211@163.com</a> and we'll add support.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-sm" type="button" id="zeroRowsTrySampleBtn">Try Built-In Chase Sample</button>
+        <button class="btn btn-primary btn-sm" type="button" id="zeroRowsCloseBtn">Got It</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -33,7 +33,7 @@
     "description": "100% browser-local Bank Statement PDF to Excel, QuickBooks, and Xero converter with automatic running balance reconciliation and duplicate charge detection."
   }
   </script>
-  <script type="module" crossorigin src="./assets/main-DTmHB1Da.js"></script>
+  <script type="module" crossorigin src="./assets/main-DRYAK23t.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/billing-DJpm-MbW.js">
   <link rel="stylesheet" crossorigin href="./assets/billing-CdXZR7Ec.css">
 </head>
@@ -145,49 +145,99 @@
     </section>
 
     <section class="section" id="banks">
-      <h2 class="section-title" id="banksTitle">Works With 500+ Global Banks — Popular Formats</h2>
-      <p class="section-sub" id="banksSub">Smart coordinate clustering adapts automatically to US, UK, Canadian, Australian, and European bank PDFs.</p>
+      <h2 class="section-title" id="banksTitle">Works With 500+ Global Banks — 80 Dedicated Formats</h2>
+      <p class="section-sub" id="banksSub">Smart coordinate clustering adapts automatically to US, UK, Canadian, Australian, European, and fintech bank PDFs.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-bottom:18px;" id="bankFilterBar">
+        <button class="btn btn-sm btn-primary" data-bank-region="all" type="button">All (80)</button>
+        <button class="btn btn-sm" data-bank-region="US" type="button">US Banks</button>
+        <button class="btn btn-sm" data-bank-region="Fintech" type="button">Fintech &amp; Cards</button>
+        <button class="btn btn-sm" data-bank-region="UK" type="button">UK Banks</button>
+        <button class="btn btn-sm" data-bank-region="Canada" type="button">Canada</button>
+        <button class="btn btn-sm" data-bank-region="Australia" type="button">Australia / NZ</button>
+        <button class="btn btn-sm" data-bank-region="Europe" type="button">EU &amp; APAC</button>
+        <input class="input" id="bankSearchInput" type="search" placeholder="Search 80 banks (e.g. Navy Federal, PNC, NatWest)..." style="min-width:250px;" />
+      </div>
       <ul class="bank-grid" id="bankDirectory">
-        <li><a class="bank-link" href="/banks/chase-bank-statement-to-excel.html"><strong>Chase → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/bank-of-america-pdf-to-quickbooks.html"><strong>Bank of America → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/wells-fargo-statement-to-excel.html"><strong>Wells Fargo → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/citibank-pdf-to-csv.html"><strong>Citibank → CSV &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/american-express-statement-to-excel.html"><strong>American Express → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/capital-one-pdf-to-quickbooks.html"><strong>Capital One → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/mercury-bank-statement-to-xero.html"><strong>Mercury → Xero &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/wise-business-statement-to-excel.html"><strong>Wise → Excel &amp; Xero</strong><span>Global · Multi · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/revolut-statement-to-csv.html"><strong>Revolut → CSV &amp; Xero</strong><span>UK / EU · EUR / GBP · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/hsbc-uk-statement-to-excel.html"><strong>HSBC UK → Excel &amp; Xero</strong><span>UK · GBP · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/barclays-pdf-to-xero.html"><strong>Barclays → Xero &amp; Excel</strong><span>UK · GBP · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/lloyds-bank-statement-to-excel.html"><strong>Lloyds Bank → Excel &amp; Xero</strong><span>UK · GBP · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/monzo-statement-to-csv.html"><strong>Monzo → CSV &amp; Xero</strong><span>UK · GBP · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/td-bank-statement-to-excel.html"><strong>TD Bank → Excel &amp; QuickBooks</strong><span>US / Canada · CAD / USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/rbc-royal-bank-pdf-to-excel.html"><strong>RBC Royal Bank → Excel &amp; QuickBooks</strong><span>Canada · CAD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/commbank-statement-to-excel.html"><strong>CommBank → Excel &amp; Xero</strong><span>Australia · AUD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/anz-bank-statement-to-csv.html"><strong>ANZ Bank → CSV &amp; Xero</strong><span>Australia / NZ · AUD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/nab-statement-to-xero.html"><strong>NAB → Xero &amp; Excel</strong><span>Australia · AUD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/dbs-bank-statement-to-excel.html"><strong>DBS Bank → Excel &amp; Xero</strong><span>Singapore · SGD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/paypal-statement-to-quickbooks.html"><strong>PayPal → QuickBooks &amp; Excel</strong><span>Global · Multi · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/us-bank-statement-to-excel.html"><strong>U.S. Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/pnc-bank-statement-to-excel.html"><strong>PNC Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/truist-bank-statement-to-quickbooks.html"><strong>Truist → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/navy-federal-statement-to-excel.html"><strong>Navy Federal Credit Union → Excel &amp; CSV</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/charles-schwab-statement-to-excel.html"><strong>Charles Schwab → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/discover-card-statement-to-excel.html"><strong>Discover → Excel &amp; CSV</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/citizens-bank-statement-to-excel.html"><strong>Citizens Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/huntington-bank-statement-to-excel.html"><strong>Huntington Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/relay-bank-statement-to-quickbooks.html"><strong>Relay Financial → QuickBooks &amp; Xero</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/brex-statement-to-xero.html"><strong>Brex → Xero &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/ramp-statement-to-quickbooks.html"><strong>Ramp → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/stripe-statement-to-excel.html"><strong>Stripe → Excel &amp; QuickBooks</strong><span>Global · Multi · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/natwest-statement-to-xero.html"><strong>NatWest → Xero &amp; Excel</strong><span>UK · GBP · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/santander-uk-statement-to-excel.html"><strong>Santander UK → Excel &amp; Xero</strong><span>UK · GBP · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/starling-bank-statement-to-xero.html"><strong>Starling Bank → Xero &amp; CSV</strong><span>UK · GBP · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/halifax-statement-to-excel.html"><strong>Halifax → Excel &amp; CSV</strong><span>UK · GBP · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/scotiabank-statement-to-excel.html"><strong>Scotiabank → Excel &amp; QuickBooks</strong><span>Canada · CAD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/bmo-statement-to-quickbooks.html"><strong>BMO Bank of Montreal → QuickBooks &amp; Excel</strong><span>Canada · CAD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/cibc-statement-to-excel.html"><strong>CIBC → Excel &amp; QuickBooks</strong><span>Canada · CAD · 100% Offline</span></a></li>
-        <li><a class="bank-link" href="/banks/westpac-statement-to-xero.html"><strong>Westpac → Xero &amp; Excel</strong><span>Australia · AUD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="chase us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/chase-bank-statement-to-excel.html"><strong>Chase → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="bank of america us usd quickbooks &amp; excel"><a class="bank-link" href="/banks/bank-of-america-pdf-to-quickbooks.html"><strong>Bank of America → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="wells fargo us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/wells-fargo-statement-to-excel.html"><strong>Wells Fargo → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="citibank us usd csv &amp; excel"><a class="bank-link" href="/banks/citibank-pdf-to-csv.html"><strong>Citibank → CSV &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="american express us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/american-express-statement-to-excel.html"><strong>American Express → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="capital one us usd quickbooks &amp; excel"><a class="bank-link" href="/banks/capital-one-pdf-to-quickbooks.html"><strong>Capital One → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="navy federal credit union us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/navy-federal-statement-to-excel.html"><strong>Navy Federal Credit Union → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="usaa us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/usaa-bank-statement-to-excel.html"><strong>USAA → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="pnc bank us usd quickbooks &amp; excel"><a class="bank-link" href="/banks/pnc-bank-statement-to-quickbooks.html"><strong>PNC Bank → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="truist bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/truist-bank-statement-to-excel.html"><strong>Truist Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="u.s. bank us usd quickbooks &amp; excel"><a class="bank-link" href="/banks/us-bank-statement-to-quickbooks.html"><strong>U.S. Bank → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="huntington bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/huntington-bank-statement-to-excel.html"><strong>Huntington Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="regions bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/regions-bank-statement-to-excel.html"><strong>Regions Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="fifth third bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/fifth-third-bank-pdf-to-excel.html"><strong>Fifth Third Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="m&amp;t bank us usd quickbooks &amp; excel"><a class="bank-link" href="/banks/mt-bank-statement-to-quickbooks.html"><strong>M&amp;T Bank → QuickBooks &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="keybank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/keybank-statement-to-excel.html"><strong>KeyBank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="citizens bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/citizens-bank-statement-to-excel.html"><strong>Citizens Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="bmo us us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/bmo-us-bank-statement-to-excel.html"><strong>BMO US → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="first citizens / svb us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/first-citizens-svb-pdf-to-excel.html"><strong>First Citizens / SVB → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="ally bank us usd csv &amp; excel"><a class="bank-link" href="/banks/ally-bank-statement-to-csv.html"><strong>Ally Bank → CSV &amp; Excel</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="sofi us usd excel &amp; csv"><a class="bank-link" href="/banks/sofi-bank-statement-to-excel.html"><strong>SoFi → Excel &amp; CSV</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="charles schwab bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/charles-schwab-statement-to-excel.html"><strong>Charles Schwab Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="discover us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/discover-statement-to-excel.html"><strong>Discover → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="frost bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/frost-bank-statement-to-excel.html"><strong>Frost Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="comerica bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/comerica-bank-statement-to-excel.html"><strong>Comerica Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="zions bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/zions-bank-statement-to-excel.html"><strong>Zions Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="webster bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/webster-bank-statement-to-excel.html"><strong>Webster Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="east west bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/east-west-bank-pdf-to-excel.html"><strong>East West Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="cathay bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/cathay-bank-statement-to-excel.html"><strong>Cathay Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="pinnacle financial us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/pinnacle-bank-statement-to-excel.html"><strong>Pinnacle Financial → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="synovus bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/synovus-bank-statement-to-excel.html"><strong>Synovus Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US" data-search="valley bank us usd excel &amp; quickbooks"><a class="bank-link" href="/banks/valley-bank-statement-to-excel.html"><strong>Valley Bank → Excel &amp; QuickBooks</strong><span>US · USD · 100% Offline</span></a></li>
+        <li data-region="US / Fintech" data-search="mercury us / fintech usd xero &amp; quickbooks"><a class="bank-link" href="/banks/mercury-bank-statement-to-xero.html"><strong>Mercury → Xero &amp; QuickBooks</strong><span>US / Fintech · USD · 100% Offline</span></a></li>
+        <li data-region="US / Fintech" data-search="relay financial us / fintech usd quickbooks &amp; xero"><a class="bank-link" href="/banks/relay-bank-statement-to-quickbooks.html"><strong>Relay Financial → QuickBooks &amp; Xero</strong><span>US / Fintech · USD · 100% Offline</span></a></li>
+        <li data-region="US / Fintech" data-search="brex us / fintech usd excel &amp; quickbooks"><a class="bank-link" href="/banks/brex-statement-to-excel.html"><strong>Brex → Excel &amp; QuickBooks</strong><span>US / Fintech · USD · 100% Offline</span></a></li>
+        <li data-region="US / Fintech" data-search="ramp us / fintech usd excel &amp; quickbooks"><a class="bank-link" href="/banks/ramp-statement-to-excel.html"><strong>Ramp → Excel &amp; QuickBooks</strong><span>US / Fintech · USD · 100% Offline</span></a></li>
+        <li data-region="US / Fintech" data-search="novo us / fintech usd quickbooks &amp; excel"><a class="bank-link" href="/banks/novo-bank-statement-to-quickbooks.html"><strong>Novo → QuickBooks &amp; Excel</strong><span>US / Fintech · USD · 100% Offline</span></a></li>
+        <li data-region="US / Fintech" data-search="bluevine us / fintech usd quickbooks &amp; excel"><a class="bank-link" href="/banks/bluevine-statement-to-quickbooks.html"><strong>Bluevine → QuickBooks &amp; Excel</strong><span>US / Fintech · USD · 100% Offline</span></a></li>
+        <li data-region="Global / Fintech" data-search="wise global / fintech multi excel &amp; xero"><a class="bank-link" href="/banks/wise-business-statement-to-excel.html"><strong>Wise → Excel &amp; Xero</strong><span>Global / Fintech · Multi · 100% Offline</span></a></li>
+        <li data-region="UK / EU" data-search="revolut uk / eu eur / gbp csv &amp; xero"><a class="bank-link" href="/banks/revolut-statement-to-csv.html"><strong>Revolut → CSV &amp; Xero</strong><span>UK / EU · EUR / GBP · 100% Offline</span></a></li>
+        <li data-region="Global / Fintech" data-search="paypal global / fintech multi quickbooks &amp; excel"><a class="bank-link" href="/banks/paypal-statement-to-quickbooks.html"><strong>PayPal → QuickBooks &amp; Excel</strong><span>Global / Fintech · Multi · 100% Offline</span></a></li>
+        <li data-region="Global / Fintech" data-search="payoneer global / fintech multi excel &amp; xero"><a class="bank-link" href="/banks/payoneer-statement-to-excel.html"><strong>Payoneer → Excel &amp; Xero</strong><span>Global / Fintech · Multi · 100% Offline</span></a></li>
+        <li data-region="Global / Fintech" data-search="airwallex global / fintech multi xero &amp; excel"><a class="bank-link" href="/banks/airwallex-statement-to-xero.html"><strong>Airwallex → Xero &amp; Excel</strong><span>Global / Fintech · Multi · 100% Offline</span></a></li>
+        <li data-region="US / Fintech" data-search="square banking us / fintech usd excel &amp; quickbooks"><a class="bank-link" href="/banks/square-checking-statement-to-excel.html"><strong>Square Banking → Excel &amp; QuickBooks</strong><span>US / Fintech · USD · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="hsbc uk uk gbp excel &amp; xero"><a class="bank-link" href="/banks/hsbc-uk-statement-to-excel.html"><strong>HSBC UK → Excel &amp; Xero</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="barclays uk gbp xero &amp; excel"><a class="bank-link" href="/banks/barclays-pdf-to-xero.html"><strong>Barclays → Xero &amp; Excel</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="lloyds bank uk gbp excel &amp; xero"><a class="bank-link" href="/banks/lloyds-bank-statement-to-excel.html"><strong>Lloyds Bank → Excel &amp; Xero</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="natwest uk gbp xero &amp; excel"><a class="bank-link" href="/banks/natwest-statement-to-xero.html"><strong>NatWest → Xero &amp; Excel</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="santander uk uk gbp excel &amp; xero"><a class="bank-link" href="/banks/santander-uk-statement-to-excel.html"><strong>Santander UK → Excel &amp; Xero</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="monzo uk gbp csv &amp; xero"><a class="bank-link" href="/banks/monzo-statement-to-csv.html"><strong>Monzo → CSV &amp; Xero</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="starling bank uk gbp xero &amp; excel"><a class="bank-link" href="/banks/starling-bank-statement-to-xero.html"><strong>Starling Bank → Xero &amp; Excel</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="tide uk gbp xero &amp; excel"><a class="bank-link" href="/banks/tide-business-statement-to-xero.html"><strong>Tide → Xero &amp; Excel</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="halifax uk gbp excel &amp; csv"><a class="bank-link" href="/banks/halifax-statement-to-excel.html"><strong>Halifax → Excel &amp; CSV</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="nationwide uk uk gbp excel &amp; csv"><a class="bank-link" href="/banks/nationwide-uk-statement-to-excel.html"><strong>Nationwide UK → Excel &amp; CSV</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="royal bank of scotland (rbs) uk gbp xero &amp; excel"><a class="bank-link" href="/banks/rbs-bank-statement-to-xero.html"><strong>Royal Bank of Scotland (RBS) → Xero &amp; Excel</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="UK" data-search="metro bank uk uk gbp excel &amp; xero"><a class="bank-link" href="/banks/metro-bank-uk-statement-to-excel.html"><strong>Metro Bank UK → Excel &amp; Xero</strong><span>UK · GBP · 100% Offline</span></a></li>
+        <li data-region="Canada / US" data-search="td bank canada / us cad / usd excel &amp; quickbooks"><a class="bank-link" href="/banks/td-bank-statement-to-excel.html"><strong>TD Bank → Excel &amp; QuickBooks</strong><span>Canada / US · CAD / USD · 100% Offline</span></a></li>
+        <li data-region="Canada" data-search="rbc royal bank canada cad excel &amp; quickbooks"><a class="bank-link" href="/banks/rbc-royal-bank-pdf-to-excel.html"><strong>RBC Royal Bank → Excel &amp; QuickBooks</strong><span>Canada · CAD · 100% Offline</span></a></li>
+        <li data-region="Canada" data-search="scotiabank canada cad excel &amp; quickbooks"><a class="bank-link" href="/banks/scotiabank-statement-to-excel.html"><strong>Scotiabank → Excel &amp; QuickBooks</strong><span>Canada · CAD · 100% Offline</span></a></li>
+        <li data-region="Canada" data-search="bmo canada canada cad quickbooks &amp; excel"><a class="bank-link" href="/banks/bmo-canada-statement-to-quickbooks.html"><strong>BMO Canada → QuickBooks &amp; Excel</strong><span>Canada · CAD · 100% Offline</span></a></li>
+        <li data-region="Canada" data-search="cibc canada cad excel &amp; quickbooks"><a class="bank-link" href="/banks/cibc-bank-statement-to-excel.html"><strong>CIBC → Excel &amp; QuickBooks</strong><span>Canada · CAD · 100% Offline</span></a></li>
+        <li data-region="Canada" data-search="desjardins canada cad excel &amp; quickbooks"><a class="bank-link" href="/banks/desjardins-statement-to-excel.html"><strong>Desjardins → Excel &amp; QuickBooks</strong><span>Canada · CAD · 100% Offline</span></a></li>
+        <li data-region="Canada" data-search="national bank of canada canada cad excel &amp; quickbooks"><a class="bank-link" href="/banks/national-bank-canada-pdf-to-excel.html"><strong>National Bank of Canada → Excel &amp; QuickBooks</strong><span>Canada · CAD · 100% Offline</span></a></li>
+        <li data-region="Australia" data-search="commbank (cba) australia aud excel &amp; xero"><a class="bank-link" href="/banks/commbank-statement-to-excel.html"><strong>CommBank (CBA) → Excel &amp; Xero</strong><span>Australia · AUD · 100% Offline</span></a></li>
+        <li data-region="Australia / NZ" data-search="anz bank australia / nz aud / nzd csv &amp; xero"><a class="bank-link" href="/banks/anz-bank-statement-to-csv.html"><strong>ANZ Bank → CSV &amp; Xero</strong><span>Australia / NZ · AUD / NZD · 100% Offline</span></a></li>
+        <li data-region="Australia" data-search="nab australia aud xero &amp; excel"><a class="bank-link" href="/banks/nab-statement-to-xero.html"><strong>NAB → Xero &amp; Excel</strong><span>Australia · AUD · 100% Offline</span></a></li>
+        <li data-region="Australia / NZ" data-search="westpac australia / nz aud / nzd xero &amp; excel"><a class="bank-link" href="/banks/westpac-statement-to-xero.html"><strong>Westpac → Xero &amp; Excel</strong><span>Australia / NZ · AUD / NZD · 100% Offline</span></a></li>
+        <li data-region="Australia" data-search="macquarie bank australia aud excel &amp; xero"><a class="bank-link" href="/banks/macquarie-bank-statement-to-excel.html"><strong>Macquarie Bank → Excel &amp; Xero</strong><span>Australia · AUD · 100% Offline</span></a></li>
+        <li data-region="Australia" data-search="bendigo bank australia aud excel &amp; xero"><a class="bank-link" href="/banks/bendigo-bank-statement-to-excel.html"><strong>Bendigo Bank → Excel &amp; Xero</strong><span>Australia · AUD · 100% Offline</span></a></li>
+        <li data-region="Australia" data-search="ing australia australia aud csv &amp; xero"><a class="bank-link" href="/banks/ing-australia-statement-to-csv.html"><strong>ING Australia → CSV &amp; Xero</strong><span>Australia · AUD · 100% Offline</span></a></li>
+        <li data-region="New Zealand" data-search="asb bank new zealand nzd xero &amp; excel"><a class="bank-link" href="/banks/asb-bank-nz-statement-to-xero.html"><strong>ASB Bank → Xero &amp; Excel</strong><span>New Zealand · NZD · 100% Offline</span></a></li>
+        <li data-region="New Zealand" data-search="bnz new zealand nzd xero &amp; excel"><a class="bank-link" href="/banks/bnz-statement-to-xero.html"><strong>BNZ → Xero &amp; Excel</strong><span>New Zealand · NZD · 100% Offline</span></a></li>
+        <li data-region="Singapore" data-search="dbs bank singapore sgd excel &amp; xero"><a class="bank-link" href="/banks/dbs-bank-statement-to-excel.html"><strong>DBS Bank → Excel &amp; Xero</strong><span>Singapore · SGD · 100% Offline</span></a></li>
+        <li data-region="Singapore" data-search="ocbc bank singapore sgd excel &amp; xero"><a class="bank-link" href="/banks/ocbc-bank-statement-to-excel.html"><strong>OCBC Bank → Excel &amp; Xero</strong><span>Singapore · SGD · 100% Offline</span></a></li>
+        <li data-region="Singapore" data-search="uob singapore sgd excel &amp; xero"><a class="bank-link" href="/banks/uob-bank-statement-to-excel.html"><strong>UOB → Excel &amp; Xero</strong><span>Singapore · SGD · 100% Offline</span></a></li>
+        <li data-region="Global / APAC" data-search="standard chartered global / apac multi excel &amp; xero"><a class="bank-link" href="/banks/standard-chartered-pdf-to-excel.html"><strong>Standard Chartered → Excel &amp; Xero</strong><span>Global / APAC · Multi · 100% Offline</span></a></li>
+        <li data-region="Europe" data-search="ing (eu) europe eur excel &amp; csv"><a class="bank-link" href="/banks/ing-europe-statement-to-excel.html"><strong>ING (EU) → Excel &amp; CSV</strong><span>Europe · EUR · 100% Offline</span></a></li>
+        <li data-region="Europe" data-search="n26 europe eur csv &amp; excel"><a class="bank-link" href="/banks/n26-bank-statement-to-csv.html"><strong>N26 → CSV &amp; Excel</strong><span>Europe · EUR · 100% Offline</span></a></li>
+        <li data-region="Europe" data-search="qonto europe eur excel &amp; csv"><a class="bank-link" href="/banks/qonto-statement-to-excel.html"><strong>Qonto → Excel &amp; CSV</strong><span>Europe · EUR · 100% Offline</span></a></li>
+        <li data-region="Europe" data-search="deutsche bank europe eur excel &amp; csv"><a class="bank-link" href="/banks/deutsche-bank-statement-to-excel.html"><strong>Deutsche Bank → Excel &amp; CSV</strong><span>Europe · EUR · 100% Offline</span></a></li>
       </ul>
     </section>
 
